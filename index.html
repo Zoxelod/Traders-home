@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Watchlist</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="header">
+      <h1>My Watchlist</h1>
+      <div class="live-dot">Live</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="all">All</button>
+      <button class="tab" data-tab="stocks">Stocks</button>
+      <button class="tab" data-tab="commodities">Commodities</button>
+      <button class="tab" data-tab="crypto">Crypto</button>
+    </div>
+
+    <div class="search-bar">
+      <input id="search-input" type="text" placeholder="Search stocks, gold, BTC..." autocomplete="off" />
+      <button id="add-btn">Add</button>
+    </div>
+
+    <div class="suggestions" id="suggestions"></div>
+    <div class="watchlist" id="watchlist"></div>
+
+    <div id="chart-panel" class="chart-panel">
+      <div class="chart-header">
+        <div class="chart-title" id="chart-title">Price chart</div>
+        <div class="chart-periods">
+          <button class="period-btn active" data-days="1">1D</button>
+          <button class="period-btn" data-days="5">1W</button>
+          <button class="period-btn" data-days="30">1M</button>
+        </div>
+      </div>
+      <canvas id="mini-chart"></canvas>
+    </div>
+
+    <div class="refresh-time" id="refresh-time"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

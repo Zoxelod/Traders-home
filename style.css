@@ -1,0 +1,277 @@
+/* ── Reset & base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #ffffff;
+  --bg-secondary: #f5f5f4;
+  --bg-info:      #eff6ff;
+  --text:         #1c1c1b;
+  --text-secondary: #6b7280;
+  --text-tertiary:  #9ca3af;
+  --text-success:   #16a34a;
+  --text-danger:    #dc2626;
+  --text-info:      #1d4ed8;
+  --border:       rgba(0,0,0,0.10);
+  --border-hover: rgba(0,0,0,0.22);
+  --border-info:  #93c5fd;
+  --border-danger:#fca5a5;
+  --radius-md:    8px;
+  --radius-lg:    12px;
+  --commodity-bg: #faeeda;
+  --commodity-text: #854f0b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:            #1c1c1b;
+    --bg-secondary:  #282826;
+    --bg-info:       #1e3a5f;
+    --text:          #f5f5f4;
+    --text-secondary:#9ca3af;
+    --text-tertiary: #6b7280;
+    --text-success:  #4ade80;
+    --text-danger:   #f87171;
+    --text-info:     #93c5fd;
+    --border:        rgba(255,255,255,0.10);
+    --border-hover:  rgba(255,255,255,0.22);
+    --border-info:   #3b82f6;
+    --border-danger: #ef4444;
+    --commodity-bg:  #3b2a12;
+    --commodity-text:#fbbf24;
+  }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-secondary);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+}
+
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.header h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.4px;
+}
+.live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-success);
+}
+.live-dot::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--text-success);
+  animation: pulse 1.5s infinite;
+  display: block;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 1.25rem;
+}
+.tab {
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: var(--radius-md);
+  border: 0.5px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tab:hover { background: var(--bg); }
+.tab.active {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--border-hover);
+  font-weight: 500;
+}
+
+/* ── Search ── */
+.search-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.search-bar input {
+  flex: 1;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  border: 0.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: border 0.15s;
+}
+.search-bar input:focus { border-color: var(--border-hover); }
+.search-bar input.error { border-color: var(--border-danger); }
+.search-bar button {
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  border: 0.5px solid var(--border-hover);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.search-bar button:hover { background: var(--bg-secondary); }
+
+/* ── Suggestions ── */
+.suggestions {
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+  overflow: hidden;
+  display: none;
+}
+.suggestions.show { display: block; }
+.suggestion-item {
+  padding: 10px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text);
+  transition: background 0.1s;
+}
+.suggestion-item:hover { background: var(--bg-secondary); }
+.cat-badge {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+.cat-stocks     { background: var(--bg-info);       color: var(--text-info); }
+.cat-commodities{ background: var(--commodity-bg);  color: var(--commodity-text); }
+.cat-crypto     { background: var(--bg-secondary);  color: var(--text-secondary); }
+
+/* ── Watchlist cards ── */
+.watchlist { display: flex; flex-direction: column; gap: 10px; }
+
+.stock-card {
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.stock-card:hover   { border-color: var(--border-hover); }
+.stock-card.selected{ border-color: var(--border-info); border-width: 1.5px; }
+
+.card-top   { display: flex; align-items: center; justify-content: space-between; }
+.card-left  { display: flex; align-items: center; gap: 10px; }
+
+.ticker-badge {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.ticker-badge.stocks      { background: var(--bg-info); }
+.ticker-badge.commodities { background: var(--commodity-bg); }
+.ticker-badge.crypto      { background: var(--bg-secondary); }
+
+.ticker-name   { font-weight: 500; font-size: 15px; color: var(--text); }
+.company-name  { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+.card-right  { display: flex; align-items: center; gap: 8px; }
+.price-wrap  { text-align: right; }
+.price       { font-size: 17px; font-weight: 500; color: var(--text); }
+.unit-label  { font-size: 10px; color: var(--text-tertiary); margin-left: 2px; }
+.change      { font-size: 12px; margin-top: 2px; }
+.pos { color: var(--text-success); }
+.neg { color: var(--text-danger); }
+
+.remove-btn {
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color 0.15s;
+  user-select: none;
+}
+.remove-btn:hover { color: var(--text-danger); }
+
+/* ── Chart panel ── */
+.chart-panel {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-top: 10px;
+  display: none;
+}
+.chart-panel.show { display: block; }
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.chart-title { font-size: 13px; font-weight: 500; color: var(--text); }
+
+.chart-periods { display: flex; gap: 4px; }
+.period-btn {
+  padding: 3px 9px;
+  font-size: 11px;
+  border-radius: 4px;
+  border: 0.5px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.period-btn:hover { background: var(--bg); }
+.period-btn.active {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--border-hover);
+}
+
+canvas { width: 100%; height: 130px; display: block; }
+
+/* ── Empty state ── */
+.empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-tertiary);
+  font-size: 14px;
+  border: 0.5px dashed var(--border-hover);
+  border-radius: var(--radius-lg);
+}
+
+/* ── Footer ── */
+.refresh-time {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  text-align: right;
+  margin-top: 10px;
+}
